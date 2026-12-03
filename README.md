@@ -6,7 +6,7 @@ Study Mandarin characters by frequency, pinyin, English meaning, or topic. This 
 
 1. Open the [study site](https://shengdabai.github.io/Chinese-Character-Content/).
 2. Choose **3500 Finder** and search for `ai` or `爱` to find characters with pinyin and English meanings.
-3. Switch to **Downloads** for CSV, JSON, and PDF files. For flashcards, download the [Top 600 Anki CSV](docs/files/data/anki_top_600.csv) and map the `front`, `back`, and `tags` columns on import.
+3. Switch to **Downloads** for CSV, JSON, and PDF files. For flashcards, download the [Top 600 Anki CSV](docs/files/data/anki_top_600.csv). In Anki, map the columns to Front, Back, and Tags and enable **Allow HTML in fields** so the back of each card keeps its line breaks. Check that the preview starts with a character, not the `front,back,tags` header. If the header appears as a card, remove the first line from a copy of the CSV before importing.
 
 To browse a local copy, serve the committed [`docs/`](docs/) directory from the repository root. No Python packages, API keys, or data rebuild are needed for the static preview:
 
@@ -34,7 +34,7 @@ From the repository root, run the Finder tests with Node.js 24:
 node --test tests/finder.test.cjs
 ```
 
-For the Python regression suite, create a virtual environment and install the build dependencies:
+For the Python regression suite, use Python 3.11 or newer. Create a virtual environment and install the build dependencies:
 
 ```bash
 python3 -m venv .venv
