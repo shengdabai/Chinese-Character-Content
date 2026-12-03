@@ -1,82 +1,50 @@
-# Chinese-character-content
+# Chinese Character Content
 
-Open Chinese character learning datasets for English speakers — 3500/7000 lists + corpus frequency, pinyin, HSK 1-3 bands (CSV/JSON)
+Study Mandarin characters by frequency, pinyin, English meaning, or topic. This repository combines common-character lists and corpus frequency data with ready-to-use lessons, a searchable 3,500-character reference, and printable study materials for English-speaking learners.
 
-## Business Context
+## Try it
 
-- **Category:** education product
-- **Audience:** learners, teachers, parents, and education operators who need a clearer learning or exam-prep workflow.
-- **Repository status:** Public repository. Keep examples, docs, and issues free of credentials, private data, and machine-specific paths.
-- **Topics:** anki, chinese-characters, chinese-learning, dataset, hsk, language-learning, mandarin, open-data, pinyin
+1. Open the [study site](https://shengdabai.github.io/Chinese-Character-Content/).
+2. Choose **3500 Finder** and search for `ai` or `爱` to find characters with pinyin and English meanings.
+3. Switch to **Downloads** for CSV, JSON, and PDF files. For flashcards, download the [Top 600 Anki CSV](docs/files/data/anki_top_600.csv) and map the `front`, `back`, and `tags` columns on import.
 
-## What This Project Is For
-
-- Open Chinese character learning datasets for English speakers — 3500/7000 lists + corpus frequency, pinyin, HSK 1-3 bands (CSV/JSON).
-- Give users a concrete learning workflow instead of a loose collection of content.
-- Make practice, feedback, review, or recommendation steps easier to repeat.
-
-## Where It Fits
-
-This repository supports productized learning workflows: diagnostic input, guided practice, review loops, and clearer handoff between learner, teacher, and software.
-
-## Technical Overview
-
-- **Primary language:** Python
-- **Detected stack:** Python, Python dependencies
-- **Default branch:** `main`
-- **Visibility:** `PUBLIC`
-- **License:** Other
-
-## Repository Map
-
-- `docs`
-- `scripts`
-- `data`
-- `content`
-- `LICENSE.md`
-- `NOTICE.md`
-- `README.md`
-- `SECURITY.md`
-- `pdf`
-- `project_docs`
-- `requirements.txt`
-
-## Quick Start
-
-Use the commands that match the current project state:
+To browse a local copy, serve the committed [`docs/`](docs/) directory from the repository root. No Python packages, API keys, or data rebuild are needed for the static preview:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python3 -m http.server --bind 127.0.0.1 --directory docs 8000
 ```
 
-| Command | Purpose |
-|---|---|
-| `python3 -m venv .venv && source .venv/bin/activate` | Create an isolated Python environment. |
-| `pip install -r requirements.txt` | Install Python dependencies. |
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The [study-pack PDF](docs/files/pdf/Chinese_Character_Content_Study_Pack.pdf) and [master character CSV](docs/files/data/characters_master.csv) are also available directly from GitHub.
 
-## Operating Notes
+## Project map
 
-- Keep real credentials out of the repository. Use local environment files, GitHub repository secrets, or the deployment platform secret manager.
-- If a `.env.example` file exists, treat it as documentation only; never commit filled-in `.env` files.
-- Before publishing screenshots, demos, or client examples, remove private names, internal paths, account IDs, and API endpoints.
-- The `Repository Hygiene` workflow is a lightweight guardrail, not a replacement for product-specific tests.
+| Path | What it contains |
+| --- | --- |
+| [`docs/`](docs/) | Static site and the downloads it serves |
+| [`data/processed/`](data/processed/) | Processed character tables, Anki cards, and learning worksheets |
+| [`content/`](content/) | Lesson and study-pack JSON |
+| [`data/raw/`](data/raw/) | Original source spreadsheets for the build |
+| [`scripts/build_materials.py`](scripts/build_materials.py) | Generates data, PDFs, and static pages |
 
-## Delivery Checklist
+## Local checks
 
-- [ ] README describes the user, business outcome, and operating boundary.
-- [ ] Setup or preview commands are current and do not rely on private machine state.
-- [ ] No real secrets, private user data, or machine-local state are tracked.
-- [ ] Screenshots, demos, or sample outputs are safe to share publicly when the repository is public.
-- [ ] Product-specific tests or smoke checks are documented before production use.
+From the repository root, run the Finder tests with Node.js 24:
 
-## Roadmap
+```bash
+node --test tests/finder.test.cjs
+```
 
-- Tighten the fastest path from clone to useful demo.
-- Add project-specific screenshots, sample outputs, or a short walkthrough where useful.
-- Promote repeated manual steps into scripts, tests, or documented workflows.
-- Keep security, privacy, and licensing boundaries explicit as the project evolves.
+For the Python regression suite, create a virtual environment and install the build dependencies:
 
-## Maintainer Notes
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+```
 
-Maintained by [Tony Sheng](https://github.com/shengdabai). This README is written as a business-facing handoff: it should help a future collaborator, client, or reviewer understand why the repository exists, how to inspect it, and what must be true before it is reused or shipped.
+The Python download tests mock network responses. To regenerate the materials, run `python scripts/build_materials.py` in a separate working copy; it may download CC-CEDICT from MDBG and rewrites generated files. A rebuild is not required to use the committed downloads.
+
+## Attribution and reuse
+
+Read [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.md) before redistribution. CC-CEDICT-derived definitions and the project’s educational content and generated data use CC BY-SA 4.0 unless a source states otherwise. The raw spreadsheets have separate provenance; verify redistribution rights for those files before including them in a fork or commercial version.
