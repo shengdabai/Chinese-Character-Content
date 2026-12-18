@@ -16,6 +16,25 @@ python3 -m http.server --bind 127.0.0.1 --directory docs 8000
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The [study-pack PDF](docs/files/pdf/Chinese_Character_Content_Study_Pack.pdf) and [master character CSV](docs/files/data/characters_master.csv) are also available directly from GitHub.
 
+## Directory Structure
+
+```text
+Chinese-Character-Content/
+├── docs/               # Committed GitHub Pages static site (index.html, common-3500.html, downloads.html, files/)
+├── data/
+│   ├── raw/            # Source spreadsheets used to build the dataset
+│   └── processed/      # Generated character tables, Anki CSVs, and study worksheets
+├── content/            # Lesson, companion, and study-pack JSON definitions
+├── pdf/                # Printable study-pack and quick-reference PDFs
+├── project_docs/       # Product planning notes (product_plan.md)
+├── scripts/            # Dataset, PDF, and static-site generator (build_materials.py)
+├── tests/              # Node Finder tests (finder.test.cjs) and Python build tests (test_build_materials.py)
+├── requirements.txt    # Python build and test dependencies
+├── LICENSE.md          # Licensing terms (CC BY-SA 4.0 for educational content/data)
+├── NOTICE.md           # Third-party attribution and provenance notices
+└── SECURITY.md         # Security reporting policy
+```
+
 ## Project map
 
 | Path | What it contains |
